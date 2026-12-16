@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IG Unsaver: Settings</title>
+  <link rel="icon" href="icons/icon32.png">
+  <style>
+    :root { color-scheme: light dark; --accent: #7c3aed; --muted: #6b7280; --line: #e5e7eb; --card: #fff; --bg: #f6f6f8; }
+    @media (prefers-color-scheme: dark) { :root { --muted: #9ca3af; --line: #2e2e33; --card: #1c1c1f; --bg: #121214; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    main { max-width: 620px; margin: 48px auto; padding: 0 20px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    header img { width: 48px; height: 48px; }
+    h1 { font-size: 22px; margin: 0; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-bottom: 18px; }
+    h2 { font-size: 15px; margin: 0 0 4px; }
+    .hint { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+    .path { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .path span { padding: 9px 10px; background: var(--bg); color: var(--muted); font-family: ui-monospace, Menlo, monospace; font-size: 13px; display: flex; align-items: center; }
+    .path input { flex: 1; border: 0; padding: 9px 10px; font: 13px ui-monospace, Menlo, monospace; background: transparent; outline: none; min-width: 0; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--card); color: inherit; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    .preview { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .preview code { font-family: ui-monospace, Menlo, monospace; color: inherit; word-break: break-all; }
+    label.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; cursor: pointer; }
+    label.opt input { margin-top: 4px; accent-color: var(--accent); }
+    label.opt small { display: block; color: var(--muted); font-size: 12.5px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    #saved { color: #15803d; font-size: 13px; opacity: 0; transition: opacity .2s; margin-left: 4px; }
+    #saved.show { opacity: 1; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon128.png" alt="">
+    <div>
+      <h1>IG Unsaver</h1>
+      <p id="ver"></p>
+    </div>
+  </header>
+
+  <section>
+    <h2>Download location <span id="saved">Saved ✓</span></h2>
+    <p class="hint">Chrome only lets extensions save files inside your Downloads folder, so pick a folder in there. To move the Downloads folder itself, change it in Chrome's settings.</p>
+    <div class="path">
+      <span>Downloads/</span>
+      <input id="folder" placeholder="(directly in Downloads)" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="presets">
+      <button data-preset="">Downloads</button>
+      <button data-preset="instagram">instagram</button>
+      <button data-preset="Instagram Saved">Instagram Saved</button>
+      <button data-preset="Pictures/Instagram">Pictures/Instagram</button>
+    </div>
+    <label class="opt">
+      <input type="checkbox" id="perPostFolder">
+      <span>Put each post in its own folder<small>Useful for carousels: all slides of one post stay together.</small></span>
+    </label>
+    <label class="opt">
+      <input type="checkbox" id="saveAs">
+      <span>Ask where to save every file<small>Shows Chrome's Save As dialog for each file, so you can pick any folder. Not recommended for bulk downloads.</small></span>
+    </label>
+    <p class="preview">Files will be saved as <code id="preview"></code></p>
+    <div class="row">
+      <button id="openFolder">Open Downloads folder</button>
+      <button id="chromeSettings">Change Chrome's Downloads folder…</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Progress panel</h2>
+    <label class="opt">
+      <input type="checkbox" id="showProgress">
+      <span>Show progress on the right while tasks run<small>Lists every post being downloaded or unsaved, with its current step. You can also turn this on or off by right-clicking the extension icon.</small></span>
+    </label>
+  </section>
+</main>
+<script src="settings.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

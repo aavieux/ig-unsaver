@@ -1,0 +1,268 @@
+.igu-actions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+}
+
+.igu-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.igu-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+  transform: scale(1.08);
+}
+
+.igu-btn:active {
+  transform: scale(0.95);
+}
+
+.igu-btn svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.igu-btn.igu-busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Unsaved: solid red button so it's obvious at a glance */
+.igu-btn.igu-off {
+  background: #e0245e;
+}
+.igu-btn.igu-off:hover {
+  background: #c41d50;
+}
+
+.igu-btn.igu-done {
+  background: rgba(20, 150, 70, 0.85);
+}
+
+.igu-btn.igu-error {
+  background: #f59e0b; /* orange = request failed */
+}
+
+/* Dim posts that have been unsaved so it's obvious at a glance */
+.igu-unsaved-tile > a {
+  opacity: 0.4;
+  transition: opacity 0.15s ease;
+}
+
+.igu-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  max-width: 90vw;
+  white-space: pre-line;
+  pointer-events: none;
+}
+.igu-banner-warn { background: #c2410c; }
+.igu-banner-ok { background: #15803d; opacity: 0.85; }
+
+/* ---------- Select mode ---------- */
+
+.igu-check {
+  display: none;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(0, 0, 0, 0.35);
+  color: transparent;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.igu-check svg { width: 16px; height: 16px; }
+
+.igu-selecting [data-igu-shortcode] { cursor: pointer; }
+.igu-selecting .igu-check { display: flex; }
+
+.igu-selected .igu-check {
+  background: #0095f6;
+  border-color: #0095f6;
+  color: #fff;
+}
+.igu-selected::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid #0095f6;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.igu-working > a { opacity: 0.3; }
+.igu-failed::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid #f59e0b;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.igu-toolbar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(24, 24, 27, 0.95);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #fff;
+  max-width: 94vw;
+}
+.igu-tb-info { padding: 0 6px; white-space: nowrap; }
+.igu-tb-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+  background: #3f3f46;
+  color: #fff;
+}
+.igu-tb-btn:hover:not(:disabled) { filter: brightness(1.15); }
+.igu-tb-btn:disabled { opacity: 0.4; cursor: default; }
+.igu-tb-primary { background: #0095f6; }
+.igu-tb-danger { background: #e0245e; }
+
+/* ---------- Progress panel (right side) ---------- */
+
+.igu-panel {
+  position: fixed;
+  top: 72px;
+  z-index: 2147483646;
+  max-height: calc(100vh - 160px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: rgba(24, 24, 27, 0.96);
+  color: #fff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.4);
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+  animation: igu-slide-in 0.18s ease-out;
+}
+@keyframes igu-slide-in { from { transform: translateX(24px); opacity: 0; } }
+
+.igu-p-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 8px 12px; }
+.igu-p-logo { width: 18px; height: 18px; flex: none; display: flex; }
+.igu-p-logo svg { display: block; }
+.igu-p-title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.igu-p-icon {
+  border: none; background: transparent; color: #a1a1aa; cursor: pointer;
+  width: 24px; height: 24px; border-radius: 6px; font-size: 15px; line-height: 1;
+}
+.igu-p-icon:hover { background: #3f3f46; color: #fff; }
+
+.igu-p-bar { height: 4px; background: #3f3f46; margin: 0 12px 10px; border-radius: 2px; overflow: hidden; }
+.igu-p-fill { height: 100%; background: linear-gradient(90deg, #7c3aed, #e0245e); transition: width 0.25s ease; }
+.igu-p-fill-warn { background: linear-gradient(90deg, #7c3aed, #f59e0b); }
+
+.igu-p-body { overflow-y: auto; padding: 0 6px 8px; }
+
+.igu-p-job { display: flex; align-items: center; gap: 8px; padding: 8px 6px 4px; border-top: 1px solid #2e2e33; }
+.igu-p-job:first-child { border-top: none; }
+.igu-p-jtitle { font-weight: 600; }
+.igu-p-jmeta { flex: 1; color: #a1a1aa; font-size: 12px; }
+.igu-p-stop {
+  border: none; border-radius: 6px; padding: 3px 9px; font: inherit; font-size: 12px;
+  background: #3f3f46; color: #fff; cursor: pointer;
+}
+.igu-p-stop:hover:not(:disabled) { background: #e0245e; }
+.igu-p-stop:disabled { opacity: 0.5; cursor: default; }
+
+.igu-p-item { display: flex; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 8px; }
+.igu-p-thumb {
+  flex: none; width: 36px; height: 36px; border-radius: 6px;
+  background: #3f3f46 center / cover no-repeat;
+}
+.igu-p-text { flex: 1; min-width: 0; }
+.igu-p-code { font: 11px ui-monospace, Menlo, monospace; color: #a1a1aa; }
+.igu-p-step { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.igu-p-status {
+  flex: none; width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+}
+
+.igu-s-queued { opacity: 0.5; }
+.igu-s-queued .igu-p-status { color: #a1a1aa; }
+.igu-s-running { background: rgba(124, 58, 237, 0.18); }
+.igu-s-running .igu-p-status {
+  border: 2px solid #52525b; border-top-color: #fff; animation: igu-spin 0.8s linear infinite;
+}
+@keyframes igu-spin { to { transform: rotate(360deg); } }
+.igu-s-ok .igu-p-status { background: #15803d; }
+.igu-s-error .igu-p-status { background: #f59e0b; color: #111; }
+.igu-s-error .igu-p-step { color: #fbbf24; white-space: normal; }
+.igu-s-stopped { opacity: 0.45; }
+
+/* Minimized: a circle on the right edge with a progress ring */
+.igu-bubble {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  z-index: 2147483646;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(24, 24, 27, 0.96);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  color: #fff;
+  animation: igu-pop 0.18s ease-out;
+}
+@keyframes igu-pop { from { transform: scale(0.6); opacity: 0; } }
+.igu-bubble:hover { transform: scale(1.06); }
+.igu-ring { position: absolute; inset: 0; width: 56px; height: 56px; }
+.igu-ring circle { transition: stroke-dashoffset 0.3s ease; }
+.igu-bubble-logo {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font: 700 20px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.igu-bubble-logo svg { width: 22px; height: 22px; }
+.igu-bubble-done .igu-bubble-logo { color: #22c55e; }
+.igu-bubble-count {
+  position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+  padding: 1px 6px; border-radius: 9px; background: #e0245e;
+  font: 700 10px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; white-space: nowrap;
+}
