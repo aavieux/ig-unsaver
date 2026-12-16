@@ -146,6 +146,7 @@
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
   font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
   color: #fff;
+  width: max-content;
   max-width: 94vw;
 }
 .igu-tb-info { padding: 0 6px; white-space: nowrap; }

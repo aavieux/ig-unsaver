@@ -26,6 +26,16 @@ A Chrome extension that adds a bookmark toggle to every post on your Instagram *
 
   Chrome only lets extensions save inside the Downloads folder. To use a different base folder, change Chrome's own Downloads location.
 
+## Screenshots
+
+| Unsave in one click | Select many at once |
+|---|---|
+| ![Bookmark and download buttons on each saved post; unsaved posts dim and their button turns red](docs/screenshots/1-unsave.png) | ![Select mode: chosen posts outlined in blue, bulk toolbar at the bottom](docs/screenshots/2-select-mode.png) |
+| **Bulk jobs with live progress** | **Settings** |
+| ![Progress panel listing each post's step during Download + Unsave, with one failed post outlined in orange](docs/screenshots/3-bulk-progress.png) | ![Settings page: download folder, per-post folders, Save As, progress panel](docs/screenshots/4-settings.png) |
+
+The screenshots use placeholder images on a staged page, not a real account.
+
 ## Install
 
 1. Open `chrome://extensions`.
@@ -55,4 +65,12 @@ The icon source is `icons/icon.svg`. The PNG sizes in `icons/` are produced by a
 
 ```sh
 python3 tools/make_icons.py icons
+```
+
+## Screenshots (regenerating)
+
+`docs/screenshots/` is rendered by headless Chrome from a staged demo page (`tools/screenshots/`) that runs the real `content.js`, `content.css` and options page with stubbed `chrome.*` APIs and fake post data, so nothing touches Instagram:
+
+```sh
+python3 tools/make_screenshots.py
 ```
